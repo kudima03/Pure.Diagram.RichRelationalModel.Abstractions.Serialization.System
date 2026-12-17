@@ -50,11 +50,13 @@ public sealed record DiagramRichRelationalModelConverterTests
         Guid seriesDiagramId = new Guid();
         RandomString seriesLabel = new RandomString(new Char('a'), new Char('z'));
         RandomString seriesSource = new RandomString(new Char('a'), new Char('z'));
+        RandomString seriesColor = new RandomString(new Char('a'), new Char('z'));
         DiagramSeriesRichRelationalModel series = new DiagramSeriesRichRelationalModel(
             seriesId,
             seriesDiagramId,
             seriesLabel,
-            seriesSource
+            seriesSource,
+            seriesColor
         );
 
         IDiagramRichRelationalModel diagram = new DiagramRichRelationalModel(
@@ -84,7 +86,8 @@ public sealed record DiagramRichRelationalModelConverterTests
                   "Id": "{{seriesId.GuidValue}}",
                   "DiagramId": "{{seriesDiagramId.GuidValue}}",
                   "Label": "{{seriesLabel.TextValue}}",
-                  "Source": "{{seriesSource.TextValue}}"
+                  "Source": "{{seriesSource.TextValue}}",
+                  "Color": "{{seriesColor.TextValue}}"
                 }
               ]
             }
@@ -107,6 +110,7 @@ public sealed record DiagramRichRelationalModelConverterTests
         Guid seriesDiagramId = new Guid();
         RandomString seriesLabel = new RandomString(new Char('a'), new Char('z'));
         RandomString seriesSource = new RandomString(new Char('a'), new Char('z'));
+        RandomString seriesColor = new RandomString(new Char('a'), new Char('z'));
 
         IDiagramRichRelationalModel expected = new DiagramRichRelationalModel(
             id,
@@ -119,7 +123,8 @@ public sealed record DiagramRichRelationalModelConverterTests
                     seriesId,
                     seriesDiagramId,
                     seriesLabel,
-                    seriesSource
+                    seriesSource,
+                    seriesColor
                 ),
             ]
         );
@@ -139,7 +144,8 @@ public sealed record DiagramRichRelationalModelConverterTests
                   "Id": "{{seriesId.GuidValue}}",
                   "DiagramId": "{{seriesDiagramId.GuidValue}}",
                   "Label": "{{seriesLabel.TextValue}}",
-                  "Source": "{{seriesSource.TextValue}}"
+                  "Source": "{{seriesSource.TextValue}}",
+                  "Color": "{{seriesColor.TextValue}}"
                 }
               ]
             }
@@ -173,6 +179,7 @@ public sealed record DiagramRichRelationalModelConverterTests
                 new DiagramSeriesRichRelationalModel(
                     new Guid(),
                     new Guid(),
+                    new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z'))
                 ),
@@ -248,17 +255,20 @@ public sealed record DiagramRichRelationalModelConverterTests
                     new Guid(),
                     new Guid(),
                     new RandomString(new Char('a'), new Char('z')),
-                    new RandomString(new Char('a'), new Char('z'))
-                ),
-                new DiagramSeriesRichRelationalModel(
-                    new Guid(),
-                    new Guid(),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z'))
                 ),
                 new DiagramSeriesRichRelationalModel(
                     new Guid(),
                     new Guid(),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z'))
+                ),
+                new DiagramSeriesRichRelationalModel(
+                    new Guid(),
+                    new Guid(),
+                    new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z')),
                     new RandomString(new Char('a'), new Char('z'))
                 ),
