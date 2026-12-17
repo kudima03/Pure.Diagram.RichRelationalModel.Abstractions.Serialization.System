@@ -7,6 +7,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [0.1.0-preview.2.0.0] — 2026-12-17
+
+### Changed
+
+- **Breaking:** `DiagramSeriesRichRelationalModelConverter` now reads and writes a
+  `Color` property (a `#RRGGBB` hex string) right after `Source`, matching the new
+  `IString Color` member on `IDiagramSeriesRichRelationalModel`. Series nested in
+  `DiagramRichRelationalModelConverter` output carry `Color` too.
+- Updated the `Pure.Diagram.RichRelationalModel.Abstractions` dependency to
+  `0.1.0-preview.2.0.0`.
+
 ## [0.1.0-preview.1.1.0] — 2026-11-11
 
 ### Added
