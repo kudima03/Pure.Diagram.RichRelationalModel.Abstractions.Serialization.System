@@ -16,7 +16,8 @@ internal sealed record DiagramSeriesRichRelationalModelJsonModel
             model.Id,
             model.DiagramId,
             ((IDiagramSeriesRelationalModel)model).Label,
-            ((IDiagramSeriesRelationalModel)model).Source
+            ((IDiagramSeriesRelationalModel)model).Source,
+            ((IDiagramSeriesRelationalModel)model).Color
         )
     { }
 
@@ -25,13 +26,15 @@ internal sealed record DiagramSeriesRichRelationalModelJsonModel
         IGuid id,
         IGuid diagramId,
         IString label,
-        IString source
+        IString source,
+        IString color
     )
     {
         Id = id;
         DiagramId = diagramId;
         Label = label;
         Source = source;
+        Color = color;
     }
 
     public IGuid Id { get; }
@@ -41,6 +44,8 @@ internal sealed record DiagramSeriesRichRelationalModelJsonModel
     public IString Label { get; }
 
     public IString Source { get; }
+
+    public IString Color { get; }
 }
 
 public sealed class DiagramSeriesRichRelationalModelConverter

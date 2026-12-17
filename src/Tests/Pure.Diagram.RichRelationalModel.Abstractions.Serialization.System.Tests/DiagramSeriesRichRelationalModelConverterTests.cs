@@ -39,12 +39,14 @@ public sealed record DiagramSeriesRichRelationalModelConverterTests
         Guid diagramId = new Guid();
         RandomString label = new RandomString(new Char('a'), new Char('z'));
         RandomString source = new RandomString(new Char('a'), new Char('z'));
+        RandomString color = new RandomString(new Char('a'), new Char('z'));
 
         IDiagramSeriesRichRelationalModel series = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         string serialized = JsonSerializer.Serialize(series, _options);
@@ -55,7 +57,8 @@ public sealed record DiagramSeriesRichRelationalModelConverterTests
               "Id": "{{id.GuidValue}}",
               "DiagramId": "{{diagramId.GuidValue}}",
               "Label": "{{label.TextValue}}",
-              "Source": "{{source.TextValue}}"
+              "Source": "{{source.TextValue}}",
+              "Color": "{{color.TextValue}}"
             }
             """,
             serialized
@@ -69,12 +72,14 @@ public sealed record DiagramSeriesRichRelationalModelConverterTests
         Guid diagramId = new Guid();
         RandomString label = new RandomString(new Char('a'), new Char('z'));
         RandomString source = new RandomString(new Char('a'), new Char('z'));
+        RandomString color = new RandomString(new Char('a'), new Char('z'));
 
         IDiagramSeriesRichRelationalModel expected = new DiagramSeriesRichRelationalModel(
             id,
             diagramId,
             label,
-            source
+            source,
+            color
         );
 
         string input = $$"""
@@ -82,7 +87,8 @@ public sealed record DiagramSeriesRichRelationalModelConverterTests
               "Id": "{{id.GuidValue}}",
               "DiagramId": "{{diagramId.GuidValue}}",
               "Label": "{{label.TextValue}}",
-              "Source": "{{source.TextValue}}"
+              "Source": "{{source.TextValue}}",
+              "Color": "{{color.TextValue}}"
             }
             """;
 
@@ -104,6 +110,7 @@ public sealed record DiagramSeriesRichRelationalModelConverterTests
         IDiagramSeriesRichRelationalModel series = new DiagramSeriesRichRelationalModel(
             new Guid(),
             new Guid(),
+            new RandomString(new Char('a'), new Char('z')),
             new RandomString(new Char('a'), new Char('z')),
             new RandomString(new Char('a'), new Char('z'))
         );
