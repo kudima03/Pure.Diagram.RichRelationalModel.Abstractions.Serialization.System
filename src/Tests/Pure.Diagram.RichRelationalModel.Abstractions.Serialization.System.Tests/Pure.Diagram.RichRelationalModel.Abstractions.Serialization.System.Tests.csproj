@@ -9,6 +9,7 @@
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="10.1.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="Pure.Diagram.Model" Version="0.1.0-preview.3.0.0" />
     <PackageReference Include="Pure.Diagram.RichRelationalModel" Version="0.1.0-preview.2.0.0" />
     <PackageReference
       Include="Pure.Diagram.RichRelationalModel.HashCodes"

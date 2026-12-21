@@ -7,6 +7,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- `DiagramRichRelationalModelConverter` no longer throws `InvalidCastException` when
+  the diagram's `Type` is a plain `IDiagramType`, such as `PieDiagramType` from
+  `Pure.Diagram.Model`. The type is written as a rich one whose `Id` is the diagram's
+  `TypeId`, so the JSON is exactly what an `IDiagramTypeRichRelationalModel` with that
+  id and name produces, and reading it back gives a rich type. The JSON written for
+  diagrams made of rich parts is unchanged, and existing JSON reads as before.
+- A plain `IDiagramSeries` has no `Id` to write, so writing a diagram that contains
+  one now throws a `JsonException` that says so, instead of an `InvalidCastException`.
+
 ## [0.1.0-preview.2.0.0] — 2026-12-17
 
 ### Changed

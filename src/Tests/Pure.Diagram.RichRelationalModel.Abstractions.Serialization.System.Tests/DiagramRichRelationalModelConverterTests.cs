@@ -1,5 +1,6 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Pure.Diagram.Model;
 using Pure.Diagram.RichRelationalModel.HashCodes;
 using Pure.Primitives.Abstractions.Serialization.System;
 using Pure.Primitives.Random.String;
@@ -376,6 +377,156 @@ public sealed record DiagramRichRelationalModelConverterTests
             new DiagramRichRelationalModelHash(diagram).SequenceEqual(
                 new DiagramRichRelationalModelHash(deserialized)
             )
+        );
+    }
+
+    [Fact]
+    public void WritePlainTypeAsRichType()
+    {
+        Guid id = new Guid();
+        RandomString title = new RandomString(new Char('a'), new Char('z'));
+        RandomString description = new RandomString(new Char('a'), new Char('z'));
+        Guid typeId = new Guid();
+        DiagramSeriesRichRelationalModel series = new DiagramSeriesRichRelationalModel(
+            new Guid(),
+            id,
+            new RandomString(new Char('a'), new Char('z')),
+            new RandomString(new Char('a'), new Char('z')),
+            new RandomString(new Char('a'), new Char('z'))
+        );
+
+        Assert.Equal(
+            JsonSerializer.Serialize<IDiagramRichRelationalModel>(
+                new DiagramRichRelationalModel(
+                    id,
+                    title,
+                    description,
+                    typeId,
+                    new DiagramTypeRichRelationalModel(typeId, new String("pie")),
+                    [series]
+                ),
+                _options
+            ),
+            JsonSerializer.Serialize<IDiagramRichRelationalModel>(
+                new DiagramRichRelationalModel(
+                    id,
+                    title,
+                    description,
+                    typeId,
+                    new PieDiagramType(),
+                    [series]
+                ),
+                _options
+            )
+        );
+    }
+
+    [Fact]
+    public void RoundTripPlainTypeAsRichTypeWithDiagramTypeId()
+    {
+        Guid id = new Guid();
+        RandomString title = new RandomString(new Char('a'), new Char('z'));
+        RandomString description = new RandomString(new Char('a'), new Char('z'));
+        Guid typeId = new Guid();
+
+        IDiagramRichRelationalModel deserialized =
+            JsonSerializer.Deserialize<IDiagramRichRelationalModel>(
+                JsonSerializer.Serialize<IDiagramRichRelationalModel>(
+                    new DiagramRichRelationalModel(
+                        id,
+                        title,
+                        description,
+                        typeId,
+                        new PieDiagramType(),
+                        []
+                    ),
+                    _options
+                ),
+                _options
+            )!;
+
+        Assert.True(
+            new DiagramRichRelationalModelHash(
+                new DiagramRichRelationalModel(
+                    id,
+                    title,
+                    description,
+                    typeId,
+                    new DiagramTypeRichRelationalModel(typeId, new String("pie")),
+                    []
+                )
+            ).SequenceEqual(new DiagramRichRelationalModelHash(deserialized))
+        );
+    }
+
+    [Fact]
+    public void WritePlainSeriesThrows()
+    {
+        Guid id = new Guid();
+        Guid typeId = new Guid();
+
+        IDiagramRichRelationalModel diagram = new DiagramRichRelationalModel(
+            id,
+            new RandomString(new Char('a'), new Char('z')),
+            new RandomString(new Char('a'), new Char('z')),
+            typeId,
+            new DiagramTypeRichRelationalModel(
+                typeId,
+                new RandomString(new Char('a'), new Char('z'))
+            ),
+            [
+                new DiagramSeriesRichRelationalModel(
+                    new Guid(),
+                    id,
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z'))
+                ),
+                new DiagramSeries(
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z')),
+                    new RandomString(new Char('a'), new Char('z'))
+                ),
+            ]
+        );
+
+        JsonException exception = Assert.Throws<JsonException>(() =>
+            JsonSerializer.Serialize(diagram, _options)
+        );
+
+        Assert.Equal(
+            "Cannot write a diagram series without an Id: "
+                + "every series must be an IDiagramSeriesRichRelationalModel.",
+            exception.Message
+        );
+    }
+
+    [Fact]
+    public void WritePlainTypeAndPlainSeriesThrows()
+    {
+        IDiagramRichRelationalModel diagram = new DiagramRichRelationalModel(
+            new Guid(),
+            new String("Sales"),
+            new String("By region"),
+            new Guid(),
+            new PieDiagramType(),
+            [
+                new DiagramSeries(
+                    new String("Region"),
+                    new String("region"),
+                    new String("#FF0000")
+                ),
+            ]
+        );
+
+        JsonException exception = Assert.Throws<JsonException>(() =>
+            JsonSerializer.Serialize(diagram, _options)
+        );
+
+        Assert.Equal(
+            "Cannot write a diagram series without an Id: "
+                + "every series must be an IDiagramSeriesRichRelationalModel.",
+            exception.Message
         );
     }
 }

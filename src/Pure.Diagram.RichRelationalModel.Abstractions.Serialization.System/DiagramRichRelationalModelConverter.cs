@@ -15,8 +15,18 @@ internal sealed record DiagramRichRelationalModelJsonModel : IDiagramRichRelatio
             ((IDiagramRelationalModel)model).Title,
             ((IDiagramRelationalModel)model).Description,
             model.TypeId,
-            (IDiagramTypeRichRelationalModel)model.Type,
-            model.Series.Cast<IDiagramSeriesRichRelationalModel>()
+            model.Type as IDiagramTypeRichRelationalModel
+                ?? new DiagramTypeRichRelationalModelJsonModel(
+                    model.TypeId,
+                    model.Type.Name
+                ),
+            model.Series.Select(series =>
+                series as IDiagramSeriesRichRelationalModel
+                ?? throw new JsonException(
+                    "Cannot write a diagram series without an Id: "
+                        + "every series must be an IDiagramSeriesRichRelationalModel."
+                )
+            )
         )
     { }
 

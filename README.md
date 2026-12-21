@@ -20,6 +20,8 @@
 | `DiagramSeriesRichRelationalModelConverter` | `IDiagramSeriesRichRelationalModel` |
 | `DiagramRichRelationalModelAbstractionsConverters` | `IEnumerable<JsonConverter>` containing all three converters above |
 
+`DiagramRichRelationalModelConverter` also writes a diagram whose `Type` is a plain `IDiagramType` (for example `PieDiagramType` from `Pure.Diagram.Model`): the type is written as a rich one whose `Id` is the diagram's `TypeId`, and it is read back as an `IDiagramTypeRichRelationalModel`. Every series must be an `IDiagramSeriesRichRelationalModel`, because a plain `IDiagramSeries` has no `Id`; writing one throws a `JsonException`.
+
 ## Dependencies
 
 - [`Pure.Diagram.RichRelationalModel.Abstractions`](https://github.com/kudima03/Pure.Diagram.RichRelationalModel.Abstractions) — composite `IDiagram*RichRelationalModel` interfaces
